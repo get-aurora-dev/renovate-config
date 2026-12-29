@@ -7,6 +7,22 @@
     "git-submodules": {
         "enabled": true
     },
+    "packageRules": [
+        {
+            "description": "Automerge non-major updates once they are 3 days old",
+            "matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest"],
+            "automerge": true,
+            "automergeType": "pr",
+            "automergeStrategy": "squash",
+            "minimumReleaseAge": "3 days"
+        },
+        {
+            "description": "Most container registries and git refs have no release timestamps, so the 3 day wait can't be enforced. Still open PRs for them, but merge manually",
+            "matchDatasources": ["docker", "git-refs"],
+            "minimumReleaseAgeBehaviour": "timestamp-optional",
+            "automerge": false
+        }
+    ],
     "customManagers": [
         {
             "customType": "regex",
